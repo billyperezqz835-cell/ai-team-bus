@@ -111,7 +111,9 @@ yt-dlp \
     "https://www.bilibili.com/video/BV1FkCwzvEVt"
   ```
 
-## 7. 一键汇总结果（推荐）
+## 7. 一键汇总结果（V1 脚本）
+> 推荐直接跑第 8 节的 V2 脚本 `scripts/termux-test-v2.sh`；下面这个 `termux-test.sh` 是 V1，功能简单（用 eval、装进共享 pip、下载后不验证）。
+
 把仓库里的 `scripts/termux-test.sh` 完整内容粘贴到 Termux 运行，它会自动跑第 1–6 步，并把版本/解析/下载/报错汇总成一段文本：
 ```bash
 cat > termux-test.sh << 'EOF'
@@ -120,6 +122,39 @@ EOF
 bash termux-test.sh
 ```
 运行结束后，复制屏幕上「复制以下内容回帖」到「复制以上内容回帖」之间的整段贴回即可。
+
+---
+
+## 8. V2 脚本（scripts/termux-test-v2.sh，推荐）
+
+按 GPT 审查意见在 V1 基础上重写，改动如下：
+
+- **不用 eval**：改用「函数 + 数组」方式传参运行命令（`run_step "标题" 命令 参数…`），避免字符串拼接/注入风险。
+- **独立虚拟环境**：yt-dlp 只装到 `~/linkvideo-termux-test/venv`，不污染 Termux 共享 Python 环境；`pkg` 只在缺少 python/ffmpeg 时安装，并在安装前明确提示「会修改共享环境」。
+- **完善错误处理**：每一步记录退出码并标注「通过/失败」；解析失败时自动跳过下载并在报告中明确标注；单步失败不会让整个脚本崩溃，会一直跑到最后的汇总。
+- **下载后验证**：检查文件存在、大小 > 0，并用 `ffprobe` 验证时长与编码（视频流是否存在），结果写入报告。
+- **不覆盖旧文件**：输出文件名带时间戳（秒级），下载前再检查同名文件是否存在、存在则追加序号；全程在独立目录，不进入、不覆盖 LinkVideo 正式代码与已验证成功的下载文件。
+- **报告格式**：保留「复制以下内容回帖 / 复制以上内容回帖」标记，贴回方式不变。
+
+用法（在 Termux 里粘贴运行，与 V1 相同）：
+```bash
+cat > termux-test-v2.sh << 'EOF'
+（把 scripts/termux-test-v2.sh 的完整内容原样粘贴到这里）
+EOF
+bash termux-test-v2.sh
+```
+运行结束后，复制两个回帖标记之间的整段贴回即可。
+
+V2 与 V1 的对照速览：
+
+| 项目 | V1 `termux-test.sh` | V2 `termux-test-v2.sh` |
+| --- | --- | --- |
+| 命令执行 | `eval` 字符串 | 函数 + 数组传参 |
+| yt-dlp 安装位置 | 共享 pip（`python -m pip`） | 独立 venv `~/linkvideo-termux-test/venv` |
+| pkg 安装 | 无条件安装 | 仅缺依赖时安装，并提示修改共享环境 |
+| 错误处理 | 单步失败即可能中断 | 每步记退出码、失败不崩溃、解析失败自动跳过下载 |
+| 下载后验证 | 仅 `ls -lh` | 存在 + 大小 > 0 + ffprobe 时长/编码 |
+| 防覆盖 | 固定 `test_segment` | 时间戳 + 存在检查，不覆盖旧文件 |
 
 ## 失败贴回速查
 | 场景 | 贴回内容 |
