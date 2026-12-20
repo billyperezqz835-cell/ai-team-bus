@@ -278,7 +278,7 @@ do_download() {
   echo "输出文件前缀：${OUT_BASE}（带时间戳，且已检查不存在同名文件，不会覆盖旧文件）" | tee -a "$REPORT"
 
   run_step "5a. 下载最小清晰度前 30 秒" \
-    "$YTDLP" -f "wv[height<=360]+wa/b[height<=360]/w" \
+    "$YTDLP" -f "bv[height<=360]+ba/b[height<=360]" \
     --download-sections "*0-30" \
     -o "${OUT_BASE}.%(ext)s" "$URL"
   local rc=$?
