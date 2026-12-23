@@ -1,158 +1,65 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>花间小铺 · 可玩原型</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(#f7e8d5,#f3d9c8);color:#4a2c2a}
-.wrap{max-width:480px;margin:0 auto;padding:12px 12px 28px}
-h1{margin:4px 0 2px;text-align:center;font-size:30px;letter-spacing:6px;color:#7a2e35}
-.sub{text-align:center;font-size:13px;color:#8a5a52;margin-bottom:10px}
-.bar{display:flex;gap:8px}
-.stat{flex:1;background:#fff8ee;border:1px solid #e3bfa5;border-radius:12px;padding:8px;text-align:center;font-size:13px}
-.stat b{display:block;font-size:19px;color:#a33b3b}
-.shop{margin:10px 0;background:#fff3e2;border:2px solid #b96a5b;border-radius:16px;padding:10px;text-align:center}
-.sign{display:inline-block;background:#7a2e35;color:#ffe9c9;padding:5px 22px;border-radius:8px;letter-spacing:4px;font-weight:700}
-.shelf{min-height:34px;font-size:24px;margin-top:8px;letter-spacing:3px}
-.controls{display:flex;gap:8px;margin:10px 0}
-button{flex:1;border:0;border-radius:12px;padding:11px 6px;font-size:14px;font-weight:700;background:#a33b3b;color:#fff;cursor:pointer}
-button.alt{background:#fff8ee;color:#7a2e35;border:1px solid #d9a184}
-button:disabled{opacity:.45}
-#board{position:relative;height:360px;background:rgba(255,248,238,.75);border:1px solid #e3bfa5;border-radius:16px;overflow:hidden}
-.tile{position:absolute;width:54px;height:62px;touch-action:manipulation;-webkit-user-select:none;user-select:none;border-radius:12px;border:2px solid #d9a184;background:#fffdf7;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 3px 0 rgba(122,46,53,.25);transition:transform .12s,opacity .12s}
-.tile small{font-size:11px;color:#7a4a42}
-.tile.blocked{filter:grayscale(.55) brightness(.82);cursor:not-allowed}
-.tile:active{transform:scale(.93)}
-.basket{display:flex;gap:6px;margin:12px 0 6px}
-.slot{flex:1;height:58px;border:2px dashed #c98a72;border-radius:12px;background:#fff8ee;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px}
-.slot small{font-size:10px;color:#7a4a42}
-#msg{min-height:44px;text-align:center;font-size:15px;line-height:1.5;padding:6px}
-#story{display:none;background:#fff8ee;border:1px solid #d9a184;border-radius:16px;padding:14px;margin:10px 0;line-height:1.7}
-#story .who{font-weight:700;color:#7a2e35}
-.note{font-size:12px;color:#8a5a52;line-height:1.6;text-align:center;margin-top:12px}
-label.switch{display:flex;align-items:center;gap:6px;background:#fff8ee;border:1px solid #d9a184;border-radius:12px;padding:0 10px;font-size:14px;font-weight:700;color:#7a2e35}
-</style></head><body><div class="wrap">
-<h1>花间小铺</h1>
-<div class="sub">古代女性经营 · 上货小游戏 · 可玩原型 v1（择优去劣版）</div>
-<div class="bar">
-  <div class="stat">铜钱<b id="coins">0</b></div>
-  <div class="stat">店铺等级<b id="level">1</b></div>
-  <div class="stat">已上货<b id="stock">0</b></div>
-  <div class="stat">好感<b id="love">0</b></div>
-</div>
-<div class="shop"><span class="sign">花 间 小 铺</span><div class="shelf" id="shelf">货架还空着，先上货吧</div></div>
-<div class="controls">
-  <label class="switch"><input type="checkbox" id="romance" checked> 恋爱剧情</label>
-  <button class="alt" id="autoBtn" disabled>自动上货（2级解锁）</button>
-  <button class="alt" id="restart">重开本关</button>
-</div>
-<div id="board"></div>
-<div class="basket" id="basket"></div>
-<div id="msg">点没被压住的货物放进花篮，凑齐 3 个相同的就上架。手动上货铜钱双倍。</div>
-<div id="story"></div>
-<div class="controls">
-  <button id="revive">伙计清篮（每关免费1次）</button>
-  <button class="alt" id="shuffle">看广告得双倍奖励（模拟）</button>
-</div>
-<div class="note">原型只验三件事：上货手感、手动→自动的节奏、恋爱可选是否讨喜。<br>按玩家真实评价改的：不故意卡关逼广告——清篮每关免费1次，广告只给额外奖励、不卡进度；自动靠升级解锁不靠买VIP。<br>广告按钮为模拟，不会真的播放。正式版自动模式建议 5 级解锁，原型 2 级让你马上试到。</div>
-</div>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+  <title>花间小铺 · 试玩</title>
+
+  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+
+  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- force webkit on 360 -->
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <!-- force edge on IE -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <!-- force full screen on some browser -->
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+
+  <!--fix fireball/issues/3568 -->
+  <!--<meta name="browsermode" content="application">-->
+  <meta name="x5-page-mode" content="app">
+
+  <!--<link rel="apple-touch-icon" href=".png" />-->
+  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+
+</head>
+<body>
+  <div id="GameDiv" cc_exact_fit_screen="true">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+      </div>
+    </div>
+  
+
+<script src="binary-assets.js" charset="utf-8"></script>
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
 <script>
-const GOODS=[
- {e:"🌺",n:"牡丹",c:"#f6c6cf"},{e:"🌸",n:"梅花",c:"#f9d7e0"},
- {e:"🌿",n:"兰草",c:"#cfe6c3"},{e:"🧵",n:"丝线",c:"#f3dfae"},
- {e:"🍵",n:"香茶",c:"#d8e6c8"},{e:"🏮",n:"花灯",c:"#f6cfae"}];
-let tiles=[],basket=[],coins=0,level=1,stock=0,love=0,auto=false,autoTimer=null,over=false,freeClearUsed=false;
-const $=id=>document.getElementById(id);
-function shuffle(a){for(let i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function newLevel(){
-  over=false;basket=[];tiles=[];freeClearUsed=false;
-  const kinds=Math.min(4+level,6),per=6; // 每种6个，共24-36块
-  let bag=[];for(let k=0;k<kinds;k++)for(let i=0;i<per;i++)bag.push(k);
-  shuffle(bag);
-  const bw=$("board").clientWidth||360,cols=6,tw=54,gap=(bw-cols*tw)/(cols+1);
-  bag.forEach((k,i)=>{
-    const layer=Math.floor(i/(cols*3)),idx=i%(cols*3);
-    const col=idx%cols,row=Math.floor(idx/cols);
-    tiles.push({id:i,k,layer,gone:false,
-      x:gap+col*(tw+gap)+(layer-1)*13,
-      y:14+row*78+(layer-1)*16});
-  });
-  render();msg(level===1?"点没被压住的货物放进花篮，凑齐 3 个相同的就上架。手动上货铜钱双倍。":"第 "+level+" 关：货物更多了。手动双倍，自动省心，你选。");
-}
-function blocked(t){
-  return tiles.some(o=>!o.gone&&o.layer>t.layer&&Math.abs(o.x-t.x)<38&&Math.abs(o.y-t.y)<44);
-}
-function render(){
-  $("coins").textContent=coins;$("level").textContent=level;$("stock").textContent=stock;$("love").textContent=love;
-  const b=$("board");b.innerHTML="";
-  tiles.filter(t=>!t.gone).sort((a,c)=>a.layer-c.layer).forEach(t=>{
-    const d=document.createElement("div");const bl=blocked(t);
-    d.className="tile"+(bl?" blocked":"");d.style.left=t.x+"px";d.style.top=t.y+"px";
-    d.style.background=GOODS[t.k].c;d.style.zIndex=t.layer+1;
-    d.innerHTML=GOODS[t.k].e+"<small>"+GOODS[t.k].n+"</small>";
-    const tap=e=>{e.preventDefault();if(!bl&&!over&&!auto)pick(t,false)};d.addEventListener("click",tap);d.addEventListener("touchend",tap,{passive:false});
-    b.appendChild(d);
-  });
-  const bk=$("basket");bk.innerHTML="";
-  for(let i=0;i<7;i++){const s=document.createElement("div");s.className="slot";
-    if(basket[i]!==undefined)s.innerHTML=GOODS[basket[i]].e+"<small>"+GOODS[basket[i]].n+"</small>";
-    bk.appendChild(s);}
-  $("shelf").textContent=stock?GOODS.map(g=>g.e).join(" ")+" ×"+stock:"货架还空着，先上货吧";
-  const ab=$("autoBtn");
-  ab.disabled=level<2;ab.textContent=level<2?"自动上货（2级解锁）":(auto?"停止自动":"开启自动上货");
-}
-function msg(s){$("msg").textContent=s}
-function pick(t,byAuto){
-  t.gone=true;basket.push(t.k);basket.sort((a,c)=>a-c);
-  const cnt=basket.filter(k=>k===t.k).length;
-  if(cnt===3){
-    basket=basket.filter(k=>k!==t.k);stock++;
-    const gain=byAuto?10:20;coins+=gain;
-    msg("凑齐三件「"+GOODS[t.k].n+"」，上架成功，+"+gain+" 铜钱"+(byAuto?"（自动）":"（手动双倍）")+"。");
-  }
-  render();
-  if(tiles.every(x=>x.gone))return win();
-  if(basket.length>=7){over=true;stopAuto();msg("花篮满了。别急：伙计每关能免费清篮1次，或者重开本关——不看广告也能继续。")}
-}
-function win(){
-  over=true;stopAuto();level++;coins+=50;render();
-  msg("本关货物全部上架，店铺升到 "+level+" 级，奖励 50 铜钱。"+(level===2?"自动上货已解锁，想挂机就开它。":""));
-  if($("romance").checked)showStory();else setTimeout(newLevel,600);
-}
-const STORIES=[
- {who:"沈公子",text:"他抱着一盆将开未开的牡丹站在铺前：「听闻掌柜的会养花。这盆花若能开，我便日日来买茶。」"},
- {who:"沈公子",text:"雨天，他把伞留在铺里，只说：「伞先寄放。明日，我来取，也顺道看看新上的香囊。」"},
- {who:"沈公子",text:"花灯节前，他挑了盏最素的灯：「灯要挂在窗边。掌柜的若路过，抬头便能看见。」"}];
-function showStory(){
-  const s=STORIES[(level-2)%STORIES.length],box=$("story");
-  box.style.display="block";
-  box.innerHTML='<div class="who">'+s.who+'</div><p>'+s.text+'</p>'+
-   '<div class="controls"><button id="sYes">笑着应下（好感+1）</button>'+
-   '<button class="alt" id="sNo">只谈生意（铜钱+30）</button></div>';
-  $("sYes").onclick=()=>{love++;endStory("他眼里有了笑意。好感 +1。")};
-  $("sNo").onclick=()=>{coins+=30;endStory("生意归生意，铜钱 +30。")};
-}
-function endStory(t){$("story").style.display="none";msg(t+" 下一关开始。");render();setTimeout(newLevel,700)}
-function stopAuto(){auto=false;clearInterval(autoTimer);render()}
-$("autoBtn").onclick=()=>{
-  if(auto)return stopAuto();
-  auto=true;render();msg("自动上货中：伙计替你搬货，铜钱按基础价。想赚双倍就关掉自己玩。");
-  autoTimer=setInterval(()=>{
-    if(over)return stopAuto();
-    const free=tiles.filter(t=>!t.gone&&!blocked(t));
-    if(!free.length)return;
-    const pair=free.find(t=>basket.filter(k=>k===t.k).length===2);
-    pick(pair||free[Math.floor(Math.random()*free.length)],true);
-  },650);
-};
-$("restart").onclick=()=>{stopAuto();$("story").style.display="none";newLevel()};
-$("revive").onclick=()=>{
-  if(freeClearUsed)return msg("这关的免费清篮用过了。重开本关不花钱，广告只给奖励、不卖进度。");
-  if(basket.length<3)return msg("花篮里还不到 3 件，先不用清。");
-  freeClearUsed=true;basket=basket.slice(3);over=false;render();msg("伙计免费清掉篮里 3 件，继续上货。玩家差评最恨故意卡关逼广告，咱们不学。");
-};
-$("shuffle").onclick=()=>{
-  coins+=30;render();msg("模拟广告播完：额外奖励 +30 铜钱。广告只加速/翻倍，绝不卡你的进度。");
-};
-try{newLevel()}catch(e){document.getElementById('msg').textContent='加载出错：'+e.message}
-</script></body></html>
+    System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+
+</body>
+</html>
